@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Raza — Cloud Computing Student</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B1D33;
+    --panel: #112943;
+    --sky-top: #4A90C4;
+    --sky-bottom: #EAF4FB;
+    --amber: #E8A33D;
+    --ink: #0B2545;
+    --slate: #5C7A99;
+    --white: #FFFFFF;
+    --card: #F6FAFD;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family: var(--body);
+    color: var(--ink);
+    background: var(--white);
+    line-height: 1.6;
+  }
+  a{color:inherit;text-decoration:none;}
+
+  /* ===== NAV ===== */
+  nav{
+    position: sticky; top:0; z-index: 50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 1.1rem 2.5rem;
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+  }
+  nav .brand{font-family: var(--display); font-weight:700; font-size:1.05rem; color:var(--amber);}
+  nav ul{display:flex; gap:1.8rem; list-style:none;}
+  nav ul li a{opacity:0.85; transition: opacity 0.2s;}
+  nav ul li a:hover{opacity:1; color:var(--amber);}
+  @media (max-width:640px){ nav ul{display:none;} }
+
+  /* ===== HERO — instrument panel ===== */
+  .hero{
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+    padding: 5rem 2.5rem 6rem;
+    display:flex; align-items:center; justify-content:center; gap:4rem;
+    flex-wrap: wrap;
+  }
+  .hero-text{max-width: 480px;}
+  .eyebrow{
+    font-family: var(--mono); font-size:0.8rem; color: var(--navy);
+    background: rgba(255,255,255,0.55); border:1px solid rgba(11,29,51,0.2);
+    display:inline-block; padding: 0.3rem 0.7rem; border-radius: 3px;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1{
+    font-family: var(--display); font-weight:700;
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+    color: var(--navy); line-height:1.1; margin-bottom:1rem;
+  }
+  .hero p{color: var(--ink); font-size:1.05rem; max-width: 42ch; margin-bottom: 1.8rem;}
+  .hero .cta{
+    display:inline-flex; gap:0.9rem;
+  }
+  .btn{
+    font-family: var(--mono); font-size:0.85rem; padding: 0.75rem 1.3rem;
+    border-radius: 4px; display:inline-block; transition: transform 0.15s ease;
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn-primary{ background: var(--navy); color:var(--white); }
+  .btn-outline{ border: 1.5px solid var(--navy); color: var(--navy); }
+
+  /* Altimeter dial (signature element) */
+  .dial-wrap{ position:relative; width:260px; height:260px; flex-shrink:0; }
+  .dial{
+    width:100%; height:100%; border-radius:50%;
+    background: var(--navy);
+    box-shadow: 0 20px 45px rgba(11,29,51,0.35), inset 0 0 0 8px #0d2340;
+    position:relative; display:flex; align-items:center; justify-content:center;
+  }
+  .dial-face{
+    width:82%; height:82%; border-radius:50%;
+    background: var(--panel);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    font-family: var(--mono); color: var(--amber); text-align:center;
+    border: 1px solid rgba(232,163,61,0.25);
+  }
+  .dial-face .reading{font-size:1.9rem; font-weight:500;}
+  .dial-face .unit{font-size:0.65rem; color:#9db8d1; margin-top:0.3rem; letter-spacing:0.08em;}
+  .dial-needle{
+    position:absolute; top:50%; left:50%; width:2px; height:38%;
+    background: var(--amber); transform-origin: bottom center;
+    transform: translate(-50%,-100%) rotate(35deg);
+    border-radius: 2px; box-shadow: 0 0 6px rgba(232,163,61,0.7);
+  }
+  .dial-ticks span{
+    position:absolute; width:2px; height:10px; background: rgba(255,255,255,0.35);
+    top:6px; left:50%; transform-origin: 50% 124px;
+  }
+
+  /* ===== SECTIONS ===== */
+  section{ padding: 4.5rem 2.5rem; max-width: 980px; margin: 0 auto; }
+  .section-head{ margin-bottom: 2.2rem; }
+  .section-head .tag{ font-family: var(--mono); font-size:0.78rem; color: var(--amber); }
+  .section-head h2{ font-family: var(--display); font-size:1.9rem; color:var(--navy); margin-top:0.3rem; }
+
+  /* About */
+  .about-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items:start;}
+  .about-grid p{ color: var(--slate); }
+  @media (max-width:700px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* Skills — readout bars */
+  .skill{ margin-bottom: 1.3rem; }
+  .skill-top{ display:flex; justify-content:space-between; font-family: var(--mono); font-size:0.82rem; color:var(--navy); margin-bottom:0.4rem;}
+  .bar{ height:8px; background:#E3ECF3; border-radius:4px; overflow:hidden; }
+  .bar-fill{ height:100%; background: linear-gradient(90deg, var(--sky-top), var(--amber)); border-radius:4px; }
+
+  /* Projects */
+  .projects{ display:grid; grid-template-columns: repeat(2, 1fr); gap:1.5rem; }
+  @media (max-width:700px){ .projects{grid-template-columns:1fr;} }
+  .project-card{
+    background: var(--card); border:1px solid #E1EAF2; border-radius:8px;
+    padding: 1.5rem; transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+  .project-card:hover{ transform: translateY(-4px); box-shadow: 0 12px 28px rgba(11,37,69,0.1); }
+  .project-card .idx{ font-family: var(--mono); color: var(--amber); font-size:0.8rem; }
+  .project-card h3{ font-family: var(--display); font-size:1.15rem; margin: 0.4rem 0 0.5rem; color: var(--navy);}
+  .project-card p{ color: var(--slate); font-size:0.92rem; margin-bottom:0.9rem;}
+  .project-card .stack{ font-family: var(--mono); font-size:0.75rem; color: var(--slate); }
+
+  /* Contact */
+  .contact{ background: var(--navy); color: var(--white); border-radius: 10px; padding: 3rem 2.5rem; text-align:center; }
+  .contact .tag{ color: var(--amber); font-family: var(--mono); font-size:0.8rem; }
+  .contact h2{ font-family: var(--display); font-size:1.8rem; margin: 0.5rem 0 1.3rem; }
+  .contact .links{ display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .contact .links a{ font-family: var(--mono); font-size:0.85rem; border:1px solid rgba(255,255,255,0.3); padding:0.6rem 1.1rem; border-radius:5px; }
+  .contact .links a:hover{ border-color: var(--amber); color: var(--amber); }
+
+  footer{ text-align:center; padding: 2rem; font-family: var(--mono); font-size:0.75rem; color: var(--slate); }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">ali.dev</span>
+  <ul>
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">// currently in-flight: BS Computer Science</span>
+    <h1>Ali Raza — Cloud Computing Student</h1>
+    <p>I design and deploy web systems, and I'm learning to run them the way modern infrastructure actually runs: distributed, scalable, and in the cloud.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#projects">View Projects</a>
+      <a class="btn btn-outline" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+
+  <div class="dial-wrap">
+    <div class="dial">
+      <div class="dial-ticks" id="ticks"></div>
+      <div class="dial-needle"></div>
+      <div class="dial-face">
+        <div class="reading">CLOUD</div>
+        <div class="unit">CURRENT ALTITUDE: LEARNING</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="section-head">
+    <span class="tag">01 / ABOUT</span>
+    <h2>Ground control</h2>
+  </div>
+  <div class="about-grid">
+    <p>I'm a computer science student focused on cloud computing — how applications are built, deployed, and scaled across distributed infrastructure. This portfolio is itself part of that: a static site, hosted on a cloud platform, as a hands-on assignment.</p>
+    <p>Outside of coursework, I enjoy breaking down how large systems stay available under load, and turning that into small projects I can actually deploy and test myself.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-head">
+    <span class="tag">02 / INSTRUMENTS</span>
+    <h2>Skill readouts</h2>
+  </div>
+
+  <div class="skill">
+    <div class="skill-top"><span>HTML / CSS / JavaScript</span><span>85%</span></div>
+    <div class="bar"><div class="bar-fill" style="width:85%"></div></div>
+  </div>
+  <div class="skill">
+    <div class="skill-top"><span>Cloud Platforms (AWS / Azure / GCP)</span><span>60%</span></div>
+    <div class="bar"><div class="bar-fill" style="width:60%"></div></div>
+  </div>
+  <div class="skill">
+    <div class="skill-top"><span>Python</span><span>75%</span></div>
+    <div class="bar"><div class="bar-fill" style="width:75%"></div></div>
+  </div>
+  <div class="skill">
+    <div class="skill-top"><span>Git & Version Control</span><span>80%</span></div>
+    <div class="bar"><div class="bar-fill" style="width:80%"></div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-head">
+    <span class="tag">03 / PROJECTS</span>
+    <h2>Flight log</h2>
+  </div>
+  <div class="projects">
+    <div class="project-card">
+      <span class="idx">01</span>
+      <h3>Cloud Portfolio (this site)</h3>
+      <p>A static portfolio site built and deployed to a cloud hosting platform as part of a Cloud Computing coursework assignment.</p>
+      <span class="stack">HTML · CSS · JS · Cloud Hosting</span>
+    </div>
+    <div class="project-card">
+      <span class="idx">02</span>
+      <h3>Project Two</h3>
+      <p>Replace this with a real project — a short description of what it does and the problem it solves.</p>
+      <span class="stack">Stack goes here</span>
+    </div>
+    <div class="project-card">
+      <span class="idx">03</span>
+      <h3>Project Three</h3>
+      <p>Replace this with a real project — a short description of what it does and the problem it solves.</p>
+      <span class="stack">Stack goes here</span>
+    </div>
+    <div class="project-card">
+      <span class="idx">04</span>
+      <h3>Project Four</h3>
+      <p>Replace this with a real project — a short description of what it does and the problem it solves.</p>
+      <span class="stack">Stack goes here</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <span class="tag">04 / CONTACT</span>
+    <h2>Let's connect</h2>
+    <div class="links">
+      <a href="mailto:ali.raza@example.com">ali.raza@example.com</a>
+      <a href="https://github.com/" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/" target="_blank">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Ali Raza — built &amp; deployed as a Cloud Computing course assignment</footer>
+
+<script>
+  // draw 24 tick marks around the dial
+  const ticks = document.getElementById('ticks');
+  for(let i=0;i<24;i++){
+    const t = document.createElement('span');
+    t.style.transform = `translateX(-50%) rotate(${i*15}deg)`;
+    ticks.appendChild(t);
+  }
+</script>
+
+</body>
+</html>
